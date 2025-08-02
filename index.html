@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>To-Do List แบบง่าย</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 2em auto;
+    padding: 1em;
+    background: #f9f9f9;
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+  input[type="text"] {
+    width: 70%;
+    padding: 0.5em;
+    font-size: 1em;
+  }
+  button {
+    padding: 0.55em 1em;
+    font-size: 1em;
+    margin-left: 0.5em;
+    cursor: pointer;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1em;
+  }
+  li {
+    background: #fff;
+    margin-bottom: 0.5em;
+    padding: 0.5em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  li.done {
+    text-decoration: line-through;
+    color: gray;
+  }
+  .actions button {
+    margin-left: 0.5em;
+  }
+</style>
+</head>
+<body>
+
+<h1>To-Do List แบบง่าย</h1>
+<div>
+  <input type="text" id="taskInput" placeholder="ใส่รายละเอียดงาน..." />
+  <button onclick="addTask()">เพิ่มงาน</button>
+</div>
+
+<ul id="taskList"></ul>
+
+<script>
+  const taskInput = document.getElementById('taskInput');
+  const taskList = document.getElementById('taskList');
+  let tasks = [];
+
+  function renderTasks() {
+    taskList.innerHTML = '';
+    tasks.forEach((task, index) => {
+      const li = document.createElement('li');
+      li.className = task.done ? 'done' : '';
+      li.textContent = task.task;
+
+      const actions = document.createElement('span');
+      actions.className = 'actions';
+
+      const doneBtn = document.createElement('button');
+      doneBtn.textContent = task.done ? 'ยังไม่เสร็จ' : 'เสร็จแล้ว';
+      doneBtn.onclick = () => toggleDone(index);
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'ลบ';
+      deleteBtn.onclick = () => removeTask(index);
+
+      actions.appendChild(doneBtn);
+      actions.appendChild(deleteBtn);
+      li.appendChild(actions);
+
+      taskList.appendChild(li);
+    });
+  }
+
+  function addTask() {
+    const taskText = taskInput.value.trim();
+    if (taskText === '') {
+      alert('กรุณาใส่รายละเอียดงานก่อนเพิ่ม');
+      return;
+    }
+    tasks.push({ task: taskText, done: false });
+    taskInput.value = '';
+    renderTasks();
+  }
+
+  function toggleDone(index) {
+    tasks[index].done = !tasks[index].done;
+    renderTasks();
+  }
+
+  function removeTask(index) {
+    tasks.splice(index, 1);
+    renderTasks();
+  }
+</script>
+
+</body>
+</html>
